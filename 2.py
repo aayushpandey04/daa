@@ -29,45 +29,30 @@ if __name__ == "__main__":
 
     n = int(input("Enter the number of characters: "))
 
-    if n <= 0:
-        print("Please enter a positive number.")
-    else:
-        chars = []
-        freq = []
+    chars = []
+    freq = []
 
-        for i in range(n):
-            ch = input(f"Enter character {i+1}: ")
-            f = int(input(f"Enter frequency of '{ch}': "))
+    for i in range(n):
+        ch = input(f"Enter character {i+1}: ")
+        f = int(input(f"Enter frequency of '{ch}': "))
+        chars.append(ch)
+        freq.append(f)
 
-            if f <= 0:
-                print("Frequency must be positive.")
-                break
+    nodes = []
 
-            chars.append(ch)
-            freq.append(f)
+    for i in range(n):
+        heapq.heappush(nodes, Node(freq[i], chars[i]))
 
-        if len(chars) == n:
-            nodes = []
+    while len(nodes) > 1:
+        left = heapq.heappop(nodes)
+        right = heapq.heappop(nodes)
 
-            for i in range(n):
-                heapq.heappush(nodes, Node(freq[i], chars[i]))
+        left.huff = '0'
+        right.huff = '1'
 
-            while len(nodes) > 1:
-                left = heapq.heappop(nodes)
-                right = heapq.heappop(nodes)
+        new_node = Node(left.freq + right.freq, left.symbol + right.symbol, left, right)
+        heapq.heappush(nodes, new_node)
 
-                left.huff = '0'
-                right.huff = '1'
-
-                new_node = Node(
-                    left.freq + right.freq,
-                    left.symbol + right.symbol,
-                    left,
-                    right
-                )
-
-                heapq.heappush(nodes, new_node)
-
-            print("\nHuffman Codes for each character:")
-            print("--------------------------------")
-            print_nodes(nodes[0])
+    print("\nHuffman Codes for each character:")
+    print("--------------------------------")
+    print_nodes(nodes[0])
