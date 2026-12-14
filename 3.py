@@ -2,10 +2,6 @@
 def fractional_knapsack():
     n = int(input("Enter number of items: "))
 
-    if n <= 0:
-        print("Please enter a positive number of items.")
-        return
-
     weights = []
     values = []
 
@@ -13,19 +9,10 @@ def fractional_knapsack():
 
     for i in range(n):
         w, v = map(float, input(f"Item {i+1}: ").split())
-
-        if w <= 0 or v < 0:
-            print("Weight must be positive and value cannot be negative.")
-            return
-
         weights.append(w)
         values.append(v)
 
     capacity = float(input("\nEnter knapsack capacity: "))
-
-    if capacity < 0:
-        print("Capacity cannot be negative.")
-        return
 
     res = 0.0
     items = sorted(zip(weights, values), key=lambda x: x[1] / x[0], reverse=True)
